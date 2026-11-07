@@ -18,7 +18,7 @@ cases = {
     373: ("max_mises_Y373.csv", "U3_373y.csv", "CTF1_373y.csv")
 }
 
-# Longitudinal eccentricity cases
+# Eccentricity X: (Mises file, U3 file, CTF1 file)
 x_cases = {
     0: ("max_mises_X0_Y0.csv", "U3_0x_0y.csv", "CTF1_0x_0y.csv"),
     200: ("max_mises_X200_Y0.csv", "U3_200x_0y.csv", "CTF1_200x_0y.csv"),
