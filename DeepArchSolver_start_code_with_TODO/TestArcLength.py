@@ -17,7 +17,7 @@ model = models.DeepArchModel(num_nodes=41)
 algs.solveArchLength(
     model,
     archLength=5.0,
-    max_steps=800,
+    max_steps=2200,
     max_iter=30
 )
 
@@ -58,13 +58,12 @@ print(f"Final crown displacement: {crown_disp[-1]:.4f} mm")
 
 # Select states from the solution history
 idx_initial = 0
-idx_max_load = np.argmax(load_factors)
+idx_max_load = np.where(np.diff(load_factors) < 0)[0][0]
 idx_max_disp = np.argmin(crown_disp)
 idx_final = len(load_factors) - 1
-
 selected_steps = [
     (idx_initial, "Initial state"),
-    (idx_max_load, "Maximum positive load"),
+    (idx_max_load, "First limit point"),
     (idx_max_disp, "Maximum downward displacement"),
     (idx_final, "Final state")
 ]
